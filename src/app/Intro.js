@@ -1,20 +1,13 @@
-import { Box, Container, Grid, Skeleton } from '@mui/material';
+import { Box, Container, Grid } from '@mui/material';
 import Image from 'next/image'
 
 import Contact from './contact';
-import { useEffect, useState } from "react";
 
-import { marked } from 'marked';
+import { renderMarkdown } from '@/util/markdown';
 
 export default function Intro({ tag }) {
-    const [tagline, setTagline] = useState('');
-
-    useEffect(() => {
-        setTagline(tag);
-    }, [tag]);
-
     return (
-        <Container className="section-spacing">
+        <Container className="section-spacing" id="home">
             <Box>
                 <div className="flex lg:flex-row-reverse flex-col items-center lg:justify-between justify-center gap-12 lg:gap-16">
                     <Grid item className="flex-shrink-0">
@@ -22,7 +15,7 @@ export default function Intro({ tag }) {
                             <div className="absolute inset-0 bg-gradient-to-br rounded-full blur-2xl opacity-20 animate-pulse"></div>
                             <Image
                                 src="https://avatars.githubusercontent.com/u/70953546?v=4"
-                                alt="Fardin Kamal"
+                                alt="Portrait of Fardin Kamal"
                                 width={320}
                                 height={320}
                                 className="rounded-full shadow-2xl relative z-10"
@@ -37,19 +30,12 @@ export default function Intro({ tag }) {
                                 <h1 className="text-5xl lg:text-6xl font-bold bg-clip-text mb-4">
                                     Fardin Kamal
                                 </h1>
-                                {tagline ? (
+                                {tag ? (
                                     <div
                                         className="text-xl lg:text-2xl text-neutral-600 dark:text-neutral-400 leading-relaxed"
-                                        dangerouslySetInnerHTML={{ __html: marked.parse(tagline) }}
+                                        dangerouslySetInnerHTML={{ __html: renderMarkdown(tag, 'Backend engineer and systems thinker') }}
                                     />
-                                ) : (
-                                    <Skeleton
-                                        variant="text"
-                                        sx={{ fontSize: '1.5rem' }}
-                                        className="dark:bg-neutral-800"
-                                        width="80%"
-                                    />
-                                )}
+                                ) : null}
                             </div>
 
                             <div className="pt-4">

@@ -1,5 +1,3 @@
-'use client'
-
 import {Container} from '@mui/material';
 
 import Intro from '@/app/Intro';
@@ -9,63 +7,49 @@ import Project from "@/app/Project";
 import Blog from "@/app/Blog";
 
 import ScrollToTop from "@/components/ScrollToTop";
-import React, {useEffect, useState} from "react";
+import SiteFooter from "@/components/SiteFooter";
 import NavBar from "@/components/Navbar";
-import * as api from "@/util/api";
 
-export default function Home() {
-    const [projects, setProjects] = useState([]);
-    const [blogs, setBlogs] = useState([]);
-    const [tagline, setTagline] = useState('');
-    const [description, setDescription] = useState('');
-    const [oneLiner, setOneLiner] = useState('');
-    const [toolExperience, setToolExperience] = useState({});
-    const [workExperience, setWorkExperience] = useState([]);
+import { getHomeContent } from "@/util/content";
+import { SITE_URL } from "@/util/site";
 
-    useEffect(() => {
-        const homepageData = [
-            api.get('/', {
-                _key: { $regex: '^project' },
-                limit: 2,
-                sort: { precedence: 1 }
-            }).then(res => setProjects(res)).catch(err => console.log(err)),
+export const dynamic = 'force-dynamic';
 
-            api.get('/', {
-                _key: { $regex: '^blog' },
-                limit: 2,
-                sort: {precedence: 1}
-            }).then(res => setBlogs(res)).catch(err => console.log(err)),
+const title = 'Fardin Kamal | Software Engineer';
+const description = 'Portfolio of Fardin Kamal, a software engineer focused on backend systems, with projects, writing, and engineering principles.';
 
-            api.get('/', {_key: "about:tagline"}).then((res) => {
-                setTagline(res[0].content)
-            }).catch((err) => {
-                console.log(err)
-            }),
+export const metadata = {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: '/' },
+    openGraph: {
+        title,
+        description,
+        url: '/',
+        siteName: 'Fardin Kamal',
+        images: [{ url: '/android-chrome-512x512.png', width: 512, height: 512, alt: 'Fardin Kamal logo' }],
+        locale: 'en_US',
+        type: 'website',
+    },
+    twitter: { card: 'summary_large_image', title, description, images: ['/android-chrome-512x512.png'] },
+};
 
-            api.get('', {_key: "about:oneliner"}).then((res) => {
-                setOneLiner(res[0].content)
-            }).catch((err) => {
-                console.log(err)
-            }),
+const personSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Fardin Kamal',
+    url: SITE_URL,
+    jobTitle: 'Software Engineer',
+    sameAs: [
+        'https://www.linkedin.com/in/fardinkamal62/',
+        'https://github.com/fardinkamal62',
+        'https://codeforces.com/profile/fardinkamal62',
+        'https://leetcode.com/u/fardinkamal62',
+    ],
+};
 
-            api.get('', {_key: "about:description"}).then((res) => {
-                setDescription(res[0].content)
-            }).catch((err) => {
-                console.log(err)
-            }),
-
-            api.get('', {_key: 'about:experience:tools'}).then(res => {
-                setToolExperience(res[0])
-            }).catch(err => console.log(err)),
-
-            api.get('', {_key: 'about:experience:work'}).then(res => {
-                setWorkExperience(res[0].content)
-            }).catch(err => console.log(err)),
-        ]
-        Promise.all(homepageData).catch(err => {
-            console.log(err)
-        })
-    }, [])
+export default async function Home() {
+    const { projects, blogs, tagline, description: aboutDescription, tools, work } = await getHomeContent();
 
     return (
         <>
@@ -74,14 +58,19 @@ export default function Home() {
                 <ScrollToTop/>
                 <Intro tag={tagline}/>
                 <hr className={'mb-24'}/>
-                <About desc={description} oneLine={oneLiner}/>
+                <About desc={aboutDescription}/>
                 <hr className={'mb-24'}/>
-                <Experience toolXp={toolExperience} workXp={workExperience}/>
+                <Experience toolXp={tools} workXp={work}/>
                 <hr className={'mb-24'}/>
                 <Project projects={projects}/>
                 <hr className={'mb-24'}/>
                 <Blog blogs={blogs}/>
             </Container>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, '\\u003c') }}
+            />
+            <SiteFooter/>
         </>
     )
 }

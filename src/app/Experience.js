@@ -1,12 +1,11 @@
 'use client';
 
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import {Box, Container} from '@mui/material';
 import {Business, Construction, Code, CheckCircle, Star} from "@mui/icons-material";
 
 import TabComponent from "@/components/Tabs";
 import Accordion from '@/components/WorkExperienceAccordion';
-import * as api from "@/util/api";
 
 const tabs = [
     {
@@ -23,12 +22,9 @@ const tabs = [
 
 export default function Experience({ toolXp, workXp }) {
     const [tabIndex, setTabIndex] = useState(0);
-    const [toolExperience, setToolExperience] = useState({});
-    const [workExperience, setWorkExperience] = useState([]);
 
-    const handleTabIndexChange = (index) => {
-        setTabIndex(index);
-    };
+    const toolExperience = toolXp || {};
+    const workExperience = workXp || [];
 
     const toolExperienceTable = () => {
         const experienceLevels = [
@@ -72,33 +68,24 @@ export default function Experience({ toolXp, workXp }) {
         );
     };
 
-    const workExperienceTable = () => {
-        return <Accordion contents={workExperience}/>;
-    };
-
-    useEffect(() => {
-        setToolExperience(toolXp);
-        setWorkExperience(workXp);
-    }, [toolXp, workXp]);
-
     return (
         <Container className={'mb-24'} id="experience">
             <Box>
                 <div className="flex flex-col items-center justify-center mb-12">
-                    <h1 className="text-4xl lg:text-5xl font-bold">Experience</h1>
+                    <h2 className="text-4xl lg:text-5xl font-bold">Experience</h2>
                     <p className="text-neutral-600 dark:text-neutral-400 mt-2 text-center max-w-2xl">
                         My professional journey and technical expertise
                     </p>
                 </div>
                 <div className="mt-10">
-                    <TabComponent 
-                        tabs={tabs} 
+                    <TabComponent
+                        tabs={tabs}
                         tabClassName="flex flex-col items-center justify-center"
-                        handleTabIndexChange={handleTabIndexChange}
+                        handleTabIndexChange={setTabIndex}
                     />
                 </div>
                 <div className="mt-12">
-                    {tabIndex === 0 ? workExperienceTable() : toolExperienceTable()}
+                    {tabIndex === 0 ? <Accordion contents={workExperience}/> : toolExperienceTable()}
                 </div>
             </Box>
         </Container>

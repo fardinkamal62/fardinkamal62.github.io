@@ -1,24 +1,38 @@
-'use client';
+import {Container} from '@mui/material';
 
 import NavBar from "@/components/Navbar";
-import { Container } from '@mui/material';
-import ScrollToTop from "@/components/ScrollToTop";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import SiteFooter from "@/components/SiteFooter";
 import PrinciplesPage from "./PrinciplesPage";
+
+import { pageMetadata } from "@/util/site";
+
+export const metadata = pageMetadata({
+    title: 'Principles',
+    description: 'How Fardin Kamal approaches engineering problems and makes technical decisions.',
+    path: '/principles',
+});
 
 export default function Principles() {
     return (
         <>
-            <NavBar pages={navbarPages} />
-            <Container maxWidth="xl">
-                <ScrollToTop />
+            <NavBar pages={navbarPages}/>
+            <Container maxWidth="xl" className='mt-20 pt-6'>
+                <Breadcrumbs items={[
+                    {label: 'Home', href: '/'},
+                    {label: 'Principles', href: '/principles'},
+                ]}/>
                 <PrinciplesPage />
             </Container>
+            <SiteFooter/>
         </>
     );
 }
 
 const navbarPages = [
     { title: 'Home', url: '/' },
+    { title: 'Projects', url: '/projects' },
+    { title: 'Blogs', url: '/blogs' },
     { title: 'How I Think', url: '#how-i-think' },
     { title: 'Evidence', url: '#this-thinking-applied' },
     { title: 'Focus', url: '#where-im-focusing-now' },

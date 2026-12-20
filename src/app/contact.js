@@ -1,3 +1,5 @@
+'use client';
+
 import { Box, Container, Grid } from "@mui/material";
 import { GitHub, LinkedIn, Mail, EmojiEvents } from "@mui/icons-material";
 import Link from "next/link";
@@ -48,7 +50,7 @@ export default function Contact() {
                                 <div className="icon-wrapper group-hover:scale-110 transition-transform duration-200">
                                     <Image
                                         src={theme === 'dark' ? "https://img.icons8.com/external-tal-revivo-bold-tal-revivo/32/FFFFFF/external-codeforces-programming-competitions-and-contests-programming-community-logo-bold-tal-revivo.png" : "https://img.icons8.com/external-tal-revivo-bold-tal-revivo/32/external-codeforces-programming-competitions-and-contests-programming-community-logo-bold-tal-revivo.png"}
-                                        alt="Codeforces"
+                                        alt="Codeforces profile logo"
                                         width={24}
                                         height={24}
                                         className="w-6 h-6"
@@ -65,7 +67,7 @@ export default function Contact() {
                                 <div className="icon-wrapper group-hover:scale-110 transition-transform duration-200">
                                     <Image
                                         src={theme === 'dark' ? "https://img.icons8.com/external-tal-revivo-bold-tal-revivo/32/FFFFFF/external-level-up-your-coding-skills-and-quickly-land-a-job-logo-bold-tal-revivo.png" : "https://img.icons8.com/external-tal-revivo-bold-tal-revivo/32/external-level-up-your-coding-skills-and-quickly-land-a-job-logo-bold-tal-revivo.png"}
-                                        alt="Leetcode"
+                                        alt="Leetcode profile logo"
                                         width={24}
                                         height={24}
                                         className="w-6 h-6"

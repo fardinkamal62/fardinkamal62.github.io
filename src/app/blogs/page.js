@@ -1,28 +1,42 @@
-'use client';
-
-import {useState, useEffect} from "react";
-
 import {Container} from '@mui/material';
 
 import Blog from "@/app/Blog";
 import ScrollToTop from "@/components/ScrollToTop";
 import NavBar from "@/components/Navbar";
-import * as api from "@/util/api";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import SiteFooter from "@/components/SiteFooter";
 
-export default function Blogs() {
-    const [blogs, setBlogs] = useState([]);
+import { getBlogs } from "@/util/content";
+import { pageMetadata } from "@/util/site";
 
-    useEffect(() => {
-      api.get('/', {_key: { $regex: '^blog' }, sort: { precedence: 1 }}).then(res => setBlogs(res)).catch(err => console.log(err));
-    }, []);
+export const dynamic = 'force-dynamic';
+
+export const metadata = pageMetadata({
+    title: 'Blogs',
+    description: 'Long-form notes on software engineering, competitive programming, and the projects Fardin Kamal has built.',
+    path: '/blogs',
+});
+
+export default async function Blogs() {
+    let blogs = [];
+    try {
+        blogs = await getBlogs();
+    } catch (error) {
+        console.error('[blogs]', error);
+    }
 
     return (
         <>
             <NavBar pages={navbarPages}/>
-            <Container maxWidth="xl" className='mt-20'>
+            <Container maxWidth="xl" className='mt-20 pt-6'>
+                <Breadcrumbs items={[
+                    {label: 'Home', href: '/'},
+                    {label: 'Blogs', href: '/blogs'},
+                ]}/>
                 <ScrollToTop/>
-                <Blog blogs={blogs} viewAllBlogs={false} search={true}/>
+                <Blog blogs={blogs} viewAllBlogs={false} search={true} headingLevel="h1"/>
             </Container>
+            <SiteFooter/>
         </>
     )
 }
@@ -30,4 +44,5 @@ export default function Blogs() {
 const navbarPages = [
     {title: 'Home', url: '/'},
     {title: 'Projects', url: '/projects'},
+    {title: 'Principles', url: '/principles'},
 ];

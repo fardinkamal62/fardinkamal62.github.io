@@ -1,45 +1,53 @@
-import {useEffect, useState} from "react";
+'use client';
 
-import {Box, Container, Skeleton} from "@mui/material";
+import {useMemo, useState} from "react";
+
+import {Box, Container} from "@mui/material";
 import Cards from "@/components/Cards";
 import {ArrowOutward} from "@mui/icons-material";
 import Link from "next/link";
 
 import Search from "@/components/Search";
 
-export default function Blog({blogs, viewAllBlogs = true, search = false}) {
-    const [content, setContent] = useState(blogs);
+export default function Blog({blogs, viewAllBlogs = true, search = false, headingLevel = 'h2'}) {
+    const [query, setQuery] = useState('');
+    const Heading = headingLevel;
 
-    const handleChange = (event) => {
-        const {value} = event.target
-        setContent(blogs.filter(blog => {
-            const tagsText = blog.tags ? blog.tags.join(' ').toLowerCase() : '';
-            return blog.title.toLowerCase().includes(value.toLowerCase()) || 
-                   blog.technologies.join(' ').toLowerCase().includes(value.toLowerCase()) ||
-                   tagsText.includes(value.toLowerCase())
-        }))
-    }
+    const content = useMemo(() => {
+        if (!query.trim()) return blogs;
+        const value = query.toLowerCase();
+        return blogs.filter(blog =>
+            blog.title?.toLowerCase().includes(value) ||
+            blog.technologies?.join(' ').toLowerCase().includes(value) ||
+            blog.tags?.join(' ').toLowerCase().includes(value)
+        );
+    }, [blogs, query]);
 
-    useEffect(() => {
-        setContent(blogs);
-    }, [blogs]);
+    const handleChange = (event) => setQuery(event.target.value);
 
     return (
         <Container className={'mb-24'} id={'blog'}>
             <Box>
                 <div className='flex flex-col items-center justify-center'>
-                    <h1 className={'text-4xl font-bold'}>Blogs</h1>
+                    <Heading className={'text-4xl font-bold'}>Blogs</Heading>
                 </div>
 
-                {search ? <Search pageName={'Blogs'} content={blogs} handleChange={handleChange}/> : null}
-                
+                {search ? <Search pageName={'Blogs'} value={query} handleChange={handleChange}/> : null}
+
                 <div className='mt-10 grid grid-cols-2 gap-6'>
-                    {blogs.length !==0 ? <Cards contents={content}
-                            classes={'mx-4 text-black dark:bg-gray-900 dark:text-white mb-3 dark:border-slate-800 dark:border'}/> : <Skeleton variant="rounded" width={'100%'} height={30} className={'dark:bg-gray-500'}/>}
+                    {content.length ? (
+                        <Cards
+                            contents={content}
+                            classes={'mx-4 text-black dark:bg-gray-900 dark:text-white mb-3 dark:border-slate-800 dark:border'}
+                        />
+                    ) : (
+                        <p className="col-span-2 text-center text-neutral-600 dark:text-neutral-400">
+                            No blogs found.
+                        </p>
+                    )}
                 </div>
                 {viewAllBlogs ? <div className={'flex justify-center mt-12'}>
-                    <button
-                        className={'btn-primary flex items-center gap-2'}>
+                    <button className={'btn-primary flex items-center gap-2'}>
                         <Link href={'/blogs'}>View All Blogs <ArrowOutward/></Link>
                     </button>
                 </div> : null}

@@ -1,7 +1,7 @@
 import * as React from 'react';
-import {Accordion, AccordionSummary, AccordionDetails, Skeleton} from '@mui/material';
+import {Accordion, AccordionSummary, AccordionDetails} from '@mui/material';
 import {ExpandMore, Business} from '@mui/icons-material';
-import {marked} from 'marked';
+import { renderMarkdown } from '@/util/markdown';
 
 export default function Accordions({contents}) {
     return (
@@ -37,14 +37,9 @@ export default function Accordions({contents}) {
                                 className="prose prose-sm dark:prose-invert max-w-none
                                     prose-p:text-neutral-700 dark:prose-p:text-neutral-300
                                     prose-ul:text-neutral-700 dark:prose-ul:text-neutral-300"
-                                dangerouslySetInnerHTML={{__html: marked.parse(content.description)}}
+                                dangerouslySetInnerHTML={{__html: renderMarkdown(content.description, `${content.title} role details`)}}
                             />
-                        ) : (
-                            <div className="space-y-2">
-                                <Skeleton variant="rounded" width="100%" height={50} className="dark:bg-neutral-800"/>
-                                <Skeleton variant="rounded" width="80%" height={30} className="dark:bg-neutral-800"/>
-                            </div>
-                        )}
+                        ) : null}
                     </AccordionDetails>
                 </Accordion>
             ))}

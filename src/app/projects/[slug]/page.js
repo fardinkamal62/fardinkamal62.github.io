@@ -1,20 +1,32 @@
+import { cache } from 'react';
+import { notFound } from 'next/navigation';
+
 import ProjectsPage from "./ProjectsPage";
-import * as api from "@/util/api";
+import { getProject } from "@/util/content";
+import { metaDescription, pageMetadata } from "@/util/site";
+
+export const dynamic = 'force-dynamic';
+
+const loadProject = cache(getProject);
 
 export async function generateMetadata(props) {
-    const params = await props.params;
-    const {slug} = params;
+    const { slug } = await props.params;
+    const project = await loadProject(slug).catch(() => null);
 
-    const project = await api.get('/', { _key: `project:${slug}` })
-    return {
-        title: `${project?.[0]?.title || 'Projects'} | Fardin Kamal`,
-        description: project?.[0]?.description || 'Projects',
-    }
+    if (!project) return { title: 'Project not found' };
+
+    return pageMetadata({
+        title: project.title,
+        description: metaDescription(project.description, project.oneLiner || `Read about ${project.title} by Fardin Kamal`),
+        path: `/projects/${slug}`,
+    });
 }
 
 export default async function Page(props) {
-    const params = await props.params;
-    return (
-        <ProjectsPage params={params}/>
-    )
+    const { slug } = await props.params;
+    const project = await loadProject(slug);
+
+    if (!project) notFound();
+
+    return <ProjectsPage project={project}/>;
 }

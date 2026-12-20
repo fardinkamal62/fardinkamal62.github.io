@@ -1,5 +1,3 @@
-'use client';
-
 import { Container } from '@mui/material';
 import ScrollToTop from "@/components/ScrollToTop";
 import { Box, Grid } from "@mui/material";

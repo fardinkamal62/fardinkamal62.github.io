@@ -1,16 +1,8 @@
-import {ThemeProvider} from "@/components/ThemeProvider";
-import { Analytics } from "@vercel/analytics/react";
-
 export const metadata = {
-    title: 'Projects | Fardin Kamal',
-    description: 'Projects of Fardin Kamal',
+    title: 'Projects',
+    description: 'Apps, tools, and experiments built by Fardin Kamal, from mobile apps to backend utilities.',
 }
 
-export default function RootLayout({children}) {
-    return (
-        <ThemeProvider attribute={'class'}>
-            {children}
-            <Analytics />
-        </ThemeProvider>
-    )
+export default function ProjectsLayout({children}) {
+    return <>{children}</>;
 }
