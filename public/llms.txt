@@ -1,0 +1,119 @@
+# Fardin Kamal
+
+> Backend-focused software engineer and systems thinker. Builds and owns systems, leads teams, and makes architectural decisions. Currently a part-time technical consultant at DeepThought, working on critical systems, backend performance, and high-impact delivery. Reasons from first principles, plans with rigor, and treats leadership as system design applied to people and processes.
+
+This file summarizes https://www.fardinkamal.com for language models and other automated tools. Full page content is available at the linked URLs. Sections below also draw on the site's Principles page and the author's DeepThought learning portfolio.
+
+## Key pages
+
+- [Home](https://www.fardinkamal.com/): Introduction, background, work experience, tools, selected projects and writing.
+- [Projects](https://www.fardinkamal.com/projects): Apps, tools and experiments, searchable by title and technology.
+- [Blogs](https://www.fardinkamal.com/blogs): Notes on software engineering, Go, competitive programming and project retrospectives.
+- [Principles](https://www.fardinkamal.com/principles): How I approach engineering problems: first-principles reasoning, design thinking, Socratic questioning, the Feynman technique, reflection, and leadership as systems thinking.
+
+## About
+
+Fardin Kamal is a backend-focused software engineer who started building production software right after A-levels. The work spans systems, execution, and decision-making: owning systems, leading teams, and making architectural decisions rather than only writing features.
+
+Selected contributions include a CPaaS system for Email/SMS/WhatsApp recruitment and event workflows, the Unicorn Behavior Score system with dashboards and leaderboards, data warehouse optimization and aggregation pipeline fixes, plus mentoring developers and running internal workshops on backend architecture and system design.
+
+Current focus: Java Spring Boot, backend architecture, distributed systems, JVM internals, database performance, and system design trade-offs. Started with the MERN stack. Outside work: cycling, reading, and competitive programming (ICPC Asia Dhaka Regional 2024 participant).
+
+## Engineering principles (from /principles)
+
+- Software engineering is a series of decisions under constraints, not primarily writing code. Understand the problem at its most fundamental level — core issue, constraints, trade-offs — before considering approaches.
+- Frameworks used: first-principles reasoning (break problems down to fundamentals), design thinking (keep user needs at the forefront), Socratic questioning (challenge assumptions to reduce ambiguity), the Feynman technique (if it can't be explained simply, it isn't understood), and reflection rituals (learn deliberately from success and failure).
+- Applied on the DIU Transport App: treated vehicle tracking as a real-time synchronization problem, choosing WebSockets over polling and adding caching to reduce load — architecture derived from constraints, not copied patterns.
+- Applied on the Eco App backend: a 10-minute admin panel startup turned out to be a configuration error in the deployment pipeline; questioning the assumption that "deployment scripts just work" found the root cause.
+- Applied to mentoring: asking juniors to explain concepts back to reveals gaps in understanding and builds confidence through clarity rather than authority.
+- Leadership as systems thinking: a good team is a well-architected system; clear communication is a clean API; mentoring is reducing cognitive load through abstractions; ownership is designing for failure recovery.
+- Still learning: JVM internals and Spring Boot patterns, database performance at scale, distributed systems trade-offs. Interested in environments with high ambiguity, consequential technical decisions, systematic learning, and people who prioritize understanding why before deciding how.
+
+## DeepThought learnings (2022–2025)
+
+Source: "My learnings in DT", a personal learning portfolio synthesized from notes, reflections, technical logs, and conversations during the tenure at DeepThought (CultureTech / PeopleTech). It is not published as a separate page, so its substance is included here.
+
+### Career, reasoning and decision-making
+
+- Career is like a wall and each project is a brick: projects demonstrate capability, and learning by doing compounds into efficiency and self-reliance.
+- Short-term goals help take off; long-term vision helps fly. The value of some skills is not immediately visible.
+- The missing element between knowing and doing is often introspection — reflecting on motivations, strengths, weaknesses, and blind spots, and reviewing projects after completion.
+- First-principles reasoning is "walking backwards" from a symptom to a fundamental truth by questioning each step. Examples: diagnosing a non-booting computer from a beep code (RAM), planning a deadline-constrained project by tracing dependency chains and adding buffers, and addressing high database usage by adopting NodeBB's caching/async access patterns.
+- Lessons: don't ignore error messages; prefer relative paths; understand why the problem occurred and why the solution worked; reason from fundamentals rather than analogies or assumptions.
+- Remember the reason, not only the decision: the reasoning stays even when the decision changes; Rigor Builder practices help with this.
+
+### Planning and execution
+
+- The 4SA method: (1) Story for Alignment — macro and micro stories of how the product will be used; (2) Scope of Agility — wireframes and process flow; (3) Specific Accountable — data models, schemas and scoping before coding; (4) Staggered Approach — dependencies, task breakdown, resource allocation and milestones. Good planning makes execution easier and faster.
+- Theory of Constraints (TOC) is used for planning, tracking, reflection, and identifying bottlenecks; staggered planning leaves buffers for surprises.
+- Project documentation and reflection reduce rework and improve accountability.
+
+### Leadership and teams
+
+- Level 5 leadership: the hierarchy runs from capable individual, contributing team member, competent manager, effective leader, to the leader who ties it all together. The distinguishing sign is humility — ambition channelled toward people and the cause, not the self. "It's not about you."
+- Leadership Development Initiative notes: know your team, be a friend to it, listen well, communicate consistently, nurture people, show mutual respect. A leader can be introverted; feeling pressure is normal.
+- Senior–junior workshops: don't fear questions, watch others work, take and act on feedback, revise code, attend workshops outside your sector, be open-minded, don't compare yourself with others, help and motivate others.
+- Winning Culture Lab: tracked people and sub-leads, worked on PDGMS, performance and happiness scorecards, reviews, session tracking and student management; culture is built through reviews, metrics and awareness of process.
+
+### Quality, debugging and product
+
+- SQA: assuring quality. Testers break things systematically; dedicated professionals provide separation of concerns and minimize bias, and help with regulatory compliance. Testing types: unit, smoke, functionality, integration, re-testing, security, load. Related: SDLC and STLC.
+- Debugging case: the SUP MERN admin portal took ~10 minutes to start. An ignored error in `index.scss` referenced `carbon-components-react` without a relative path, so the CSS loader searched 13,765 directories. Changing it to a relative path cut startup to 10 seconds — analogous to giving an exact address instead of a city name.
+- UBS response-time tracking compared sorting vs unsorted arrays and objects to measure before and after optimizations; learned to be careful about which operations affect which data structures.
+- UX: UI is the only thing external users interact with, so a highly optimized codebase matters little if people can't use it. Separate NUX (new user experience) from UX; define stakeholders — a product for everyone is a product for no one.
+- DT assets such as Threadbuilder, Rigor Builder, Forms and TOC are community assets: integrated via a widget factory using the black box technique (use components without knowing their internals), they avoid duplication and enable learning from others.
+
+### Values, culture and innovation
+
+- DeepThought values internalized: rigor (Socratic Dialogue, Rigor Builder), robustness (empowering people across school kids, corporates and colleges), research (independent evaluation of sources, First Principles, Treasure Hunt), user-centric problem solving, diversity and inclusion, consistent evolution ("20-mile march"), human resource development, and structured/disruptive thinking (journaling on learning, plans vs actuals, bottlenecks, celebrations).
+- Innovation: don't fixate on a mental image of the solution — it limits creative thinking. Document every random thought and argument, organize the documentation, and be patient: insights take time. Organized documentation is the guide while waiting.
+- Communication: write for the reader; give context before a request; take feedback; email for official communication and chat for asynchronous discussion; conversational intelligence (trust, influence, persuasion); use first names; body language, eye contact and energy matter; avoid AI-sounding tone in public content; documentation reduces rework; punctuality and mental-health breaks both matter.
+- Personal notes: a leader can be an introvert, everyone has vulnerabilities, be confident, help and motivate others, don't compare yourself with others, respect learning — education should make a person capable of thinking, and being able to give an example means understanding.
+
+### Ecosystem tools encountered
+
+- Threadbuilder (metacognitive synthesis tool), Rigor Builder (Statement → Reason → Rigor), Maturity Builder (behavior understanding and nudging), Eaglebuilder (big-picture structuring), TOC (Theory of Constraints), PDGMS (people development and growth management), DTthon (learning and project platform), Social Scorecard, Happiness Scorecard, and UBS (behavioral score tracking).
+
+### Areas of capability
+
+- Thinking: first principles, rigor, logic, abstraction, systems thinking.
+- Learning: Socratic questioning, reflection, threadbuilding, learning by doing.
+- Leading: Level 5 leadership, emotional intelligence, servant leadership, ownership.
+- Planning: 4SA method, TOC.
+- Business: KPIs, value creation/delivery/capture, business models, finance.
+- Product: user-centricity, UX journeys, NUX vs UX, stakeholder definition, MVP.
+- Technology: React, APIs, backend, databases, debugging, performance optimization.
+- Quality: SQA, testing types, SDLC/STLC, separation of concerns, compliance.
+- Communication: reader-centric writing, feedback, conversational intelligence, email discipline.
+- Culture and self-management: values, diversity, psychological safety, consistent evolution, punctuality, documentation, introspection, gratitude, resilience.
+
+One-line takeaway: DeepThought taught how to learn, how to reason, how to execute, and how to lead — not just how to do a job.
+
+## Projects
+
+- [Fedora Mirror Measure](https://www.fardinkamal.com/projects/mime): App that measures Fedora mirror speed correctly.
+- [PixEnc](https://www.fardinkamal.com/projects/pixenc): Encrypts images by manipulating pixels.
+- [Shodai](https://www.fardinkamal.com/projects/shodai): A simple shopping-list app that also tracks real-time market prices.
+- [Iskul v2](https://www.fardinkamal.com/projects/iskul_v2): Remake of a college classroom portal with the MERN stack.
+- [Grab On Behind](https://www.fardinkamal.com/projects/grab_on_behind): Multiplayer word chain game.
+- [KOmegle](https://www.fardinkamal.com/projects/komegle): Omegle clone built with Node.js and sockets.
+- [Iskul](https://www.fardinkamal.com/projects/iskul): Replica of a college classroom portal in PHP.
+- [Widen Newscast](https://www.fardinkamal.com/projects/widen): News aggregator that views multiple sources in one place.
+
+## Writing
+
+- [Reduction of React project's startup time](https://www.fardinkamal.com/blogs/sup-startup-decrease): Case study on reducing startup time from 10 minutes to 10 seconds.
+- [A thing or two about Golang Strings](https://www.fardinkamal.com/blogs/a-thing-or-two-about-golang-strings): What I learned about Go strings and reduced runtime from 28 ms to 5 ms.
+- [ICPC Asia Dhaka Regional 2024](https://www.fardinkamal.com/blogs/icpc-2024): Experience competing at the on-site regional contest.
+- [HackNSU Season 5 Experience](https://www.fardinkamal.com/blogs/hacknsu-sea5): Experience at HackNSU Season 5.
+- [Interesting pattern in GCD & LCM chart](https://www.fardinkamal.com/blogs/interesting-gcd-lcm-chart): Patterns observed in GCD and LCM charts.
+- ["When You Think You're Doing Good Work — But Others Don't" HBR Reflection](https://www.fardinkamal.com/blogs/when-you-think-you-re-doing-good-work-but-others-don-t-reflection): Reflection on unexpected negative feedback and doing good work.
+
+## Contact and profiles
+
+- [LinkedIn](https://www.linkedin.com/in/fardinkamal62/)
+- [GitHub](https://github.com/fardinkamal62)
+- Email: fardinkamal62@protonmail.ch
+- [Bragdocs](https://www.bragdocs.com/@fardinkamal62)
+- [Codeforces](https://codeforces.com/profile/fardinkamal62)
+- [LeetCode](https://leetcode.com/u/fardinkamal62)
